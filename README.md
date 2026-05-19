@@ -41,6 +41,22 @@ Wires together five i18next pieces:
 - [`i18next-vue`](https://github.com/i18next/i18next-vue) installs the
   `$t` / `$i18next` magic and the `useTranslation()` composition helper.
 
+### Locize CDN endpoint
+
+Locize ships two CDN infrastructures (full comparison at
+[CDN types: Standard vs. Pro](https://www.locize.com/docs/integration/cdn-types-standard-vs-pro?from=locize-i18next-vue-example)):
+
+- **Standard CDN** at `api.lite.locize.app` — BunnyCDN-backed, free for
+  generous monthly volumes, 1-hour fixed cache, public-only. Default
+  for newly created Locize projects.
+- **Pro CDN** at `api.locize.app` — CloudFront-backed, paid, supports
+  private downloads, custom caching, namespace backups.
+
+The shipped demo project lives on the Pro CDN, which is why
+`src/i18n.js` sets `cdnType: 'pro'`. If you swap in your own Locize
+project, flip `cdnType` to match (`'standard'` for `api.lite.locize.app`,
+`'pro'` for `api.locize.app`).
+
 ### Production safety
 
 The write-enabled `VITE_LOCIZE_APIKEY` lives in `.env.development` only.
