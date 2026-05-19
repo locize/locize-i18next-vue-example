@@ -1,28 +1,73 @@
-This is the example app used in [this blog post](https://locize.com/blog/i18next-vue/).
+# i18next-vue + [Locize](https://www.locize.com/?from=locize-i18next-vue-example) example
 
----
+A minimal Vue 3.5 sample showing how to load translations from
+[Locize](https://www.locize.com/?from=locize-i18next-vue-example) into
+[i18next-vue](https://github.com/i18next/i18next-vue) — the i18next-team
+binding for Vue. Companion blog post:
+[Properly internationalize a Vue.js application using i18next-vue](https://www.locize.com/blog/i18next-vue?from=locize-i18next-vue-example).
 
-# locize-i18next-vue-example
+Stack: Vue 3.5 · i18next-vue 5 · i18next 26 · i18next-locize-backend 10 ·
+i18next-browser-languagedetector 8 · locize-lastused · locize (in-context
+editor) · Vite 8.
 
-## Project setup
-```
-npm install
-```
+## Getting started
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+1. Create a free account and a project at
+   <https://www.locize.com/?from=locize-i18next-vue-example>, then grab
+   your project id and an API key.
+2. Either edit the `.env*` files (`VITE_LOCIZE_PROJECTID`,
+   `VITE_LOCIZE_APIKEY` in `.env.development` only), or keep the shipped
+   demo-project credentials to try it out first (those are intentionally
+   public).
+3. `npm install && npm run dev`, then open <http://localhost:5173>.
 
-### Compiles and minifies for production
-```
-npm run build
-```
+## What's in this example
 
-### Lints and fixes files
-```
-npm run lint
-```
+### `src/i18n.js` — the integration surface
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+Wires together five i18next pieces:
+
+- [`i18next-locize-backend`](https://github.com/locize/i18next-locize-backend)
+  loads translations from the Locize CDN and (in dev) pushes new keys
+  back via `saveMissing`.
+- [`i18next-browser-languagedetector`](https://github.com/i18next/i18next-browser-languageDetector)
+  detects the user's preferred language from URL/cookie/navigator.
+- [`locize-lastused`](https://github.com/locize/locize-lastused) reports
+  which keys were touched (dev-only) so unused keys can later be cleaned
+  up in Locize.
+- [`locize`](https://github.com/locize/locize) plugin enables the
+  in-context editor — append `?locize=true` to the URL to translate
+  inline.
+- [`i18next-vue`](https://github.com/i18next/i18next-vue) installs the
+  `$t` / `$i18next` magic and the `useTranslation()` composition helper.
+
+### Production safety
+
+The write-enabled `VITE_LOCIZE_APIKEY` lives in `.env.development` only.
+`.env.production` omits it, so production builds never carry the key. The
+helper logic is gated on `import.meta.env.PROD` for the same reason —
+`saveMissing` and `locize-lastused` are dev-only.
+
+### `<Suspense>` for async i18n boot
+
+`src/Suspenser.vue` wraps `App.vue` in `<Suspense>`. `App.vue`'s
+`<script setup>` calls `await i18nextPromise` — so the loading state in
+the Suspenser shows while translations are being fetched, then the app
+renders once they're ready.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Vite dev server on <http://localhost:5173> |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Preview the production build locally |
+
+## Related
+
+- [Locize platform docs](https://www.locize.com/docs?from=locize-i18next-vue-example)
+- [i18next-vue documentation](https://i18next.github.io/i18next-vue/)
+- [How to properly internationalize a Vue application using i18next](https://dev.to/adrai/how-to-properly-internationalize-a-vue-application-using-i18next-1doj)
+- [`locizer`](https://github.com/locize/locizer) — lightweight client for
+  Locize, used in the
+  [vue-i18n example](https://github.com/locize/locizer/tree/master/example/vue)

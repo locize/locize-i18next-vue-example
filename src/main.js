@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import i18n from './i18n'
-import App from './Suspenser.vue'
+import installI18n from './i18n.js'
+import Suspenser from './Suspenser.vue'
 
-i18n(createApp(App)).mount('#app')
+installI18n(createApp(Suspenser)).mount('#app')
