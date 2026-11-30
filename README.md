@@ -15,10 +15,10 @@ editor) · Vite 8.
 1. Create a free account and a project at
    <https://www.locize.com/?from=locize-i18next-vue-example>, then grab
    your project id and an API key.
-2. Either edit the `.env*` files (`VITE_LOCIZE_PROJECTID`,
-   `VITE_LOCIZE_APIKEY` in `.env.development` only), or keep the shipped
-   demo-project credentials to try it out first (those are intentionally
-   public).
+2. Either put your project id into the `.env*` files
+   (`VITE_LOCIZE_PROJECTID`), or keep the shipped demo project id to try
+   it out first. No API key is shipped: for `saveMissing`, put yours into
+   `.env.development.local` (gitignored) as `VITE_LOCIZE_APIKEY=...`.
 3. `npm install && npm run dev`, then open <http://localhost:5173>.
 
 ## What's in this example
@@ -59,8 +59,9 @@ project, flip `cdnType` to match (`'standard'` for `api.lite.locize.app`,
 
 ### Production safety
 
-The write-enabled `VITE_LOCIZE_APIKEY` lives in `.env.development` only.
-`.env.production` omits it, so production builds never carry the key. The
+The write-enabled `VITE_LOCIZE_APIKEY` belongs in `.env.development.local`
+only (gitignored); no key is committed. Never set it where you build
+for production: Vite inlines `VITE_*` values into the bundle. The
 helper logic is gated on `import.meta.env.PROD` for the same reason —
 `saveMissing` and `locize-lastused` are dev-only.
 

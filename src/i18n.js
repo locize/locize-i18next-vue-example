@@ -9,9 +9,8 @@ const isProduction = import.meta.env.PROD
 
 const locizeOptions = {
   projectId: import.meta.env.VITE_LOCIZE_PROJECTID,
-  // Dev-only — set in .env.development. Never bundle a write-enabled key
-  // into production. The Vite build only reads VITE_LOCIZE_APIKEY when
-  // the matching .env file is present, and .env.production omits it.
+  // Dev-only: set it in .env.development.local (gitignored), never where you
+  // build for production. Vite inlines VITE_* values into the bundle.
   apiKey: import.meta.env.VITE_LOCIZE_APIKEY,
   version: import.meta.env.VITE_LOCIZE_VERSION,
   // CDN endpoint your Locize project lives on:
