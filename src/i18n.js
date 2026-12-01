@@ -2,16 +2,15 @@ import I18NextVue from 'i18next-vue'
 import i18next from 'i18next'
 import Backend from 'i18next-locize-backend'
 import LanguageDetector from 'i18next-browser-languagedetector'
-import LastUsed from 'locize-lastused'
 import { locizePlugin } from 'locize'
 
-const isProduction = import.meta.env.PROD
+const isDev = import.meta.env.DEV
 
 const locizeOptions = {
   projectId: import.meta.env.VITE_LOCIZE_PROJECTID,
   // Dev-only: set it in .env.development.local (gitignored), never where you
   // build for production. Vite inlines VITE_* values into the bundle.
-  apiKey: import.meta.env.VITE_LOCIZE_APIKEY,
+  apiKey: isDev ? import.meta.env.VITE_LOCIZE_APIKEY : undefined,
   version: import.meta.env.VITE_LOCIZE_VERSION,
   // CDN endpoint your Locize project lives on:
   //   'standard' → https://api.lite.locize.app — BunnyCDN, free for
@@ -24,28 +23,23 @@ const locizeOptions = {
   cdnType: 'pro',
 }
 
-if (!isProduction) {
-  // locize-lastused sets a timestamp on every translation segment so
-  // unused keys can later be cleaned up. Dev-only — see
-  // https://github.com/locize/locize-lastused
-  i18next.use(LastUsed)
-}
-
 export const i18nextPromise = i18next
-  // locize in-context editor — opens with ?locize=true
+  // InContext editor of Locize (opens with ?incontext=true)
   .use(locizePlugin)
-  // i18next-locize-backend — loads translations from the Locize CDN and
-  // saves new keys via saveMissing.
+  // i18next-locize-backend
+  // loads translations from your project, saves new keys to it (saveMissing: true)
   // https://github.com/locize/i18next-locize-backend
   .use(Backend)
-  // detect user language — https://github.com/i18next/i18next-browser-languageDetector
+  // detect user language
+  // learn more: https://github.com/i18next/i18next-browser-languageDetector
   .use(LanguageDetector)
+  // init i18next
+  // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
-    debug: !isProduction,
+    debug: isDev,
     fallbackLng: 'en',
-    saveMissing: !isProduction,
+    saveMissing: isDev,
     backend: locizeOptions,
-    locizeLastUsed: locizeOptions,
   })
 
 export default function installI18n(app) {

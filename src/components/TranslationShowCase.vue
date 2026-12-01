@@ -6,8 +6,12 @@ import i18next from 'i18next'
 const { i18next: i18n } = useTranslation()
 const languages = ref({})
 
-onMounted(async () => {
-  languages.value = await i18next.services.backendConnector.backend.getLanguages()
+onMounted(() => {
+  i18next.services.backendConnector.backend.getOptions((err, opts, lngs) => {
+    if (err) return // TODO: handle err...
+    // only the languages that are translated (supportedLngs)
+    languages.value = Object.fromEntries(opts.supportedLngs.filter((lng) => lngs[lng]).map((lng) => [lng, lngs[lng]]))
+  })
 })
 </script>
 
